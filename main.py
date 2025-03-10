@@ -1,5 +1,4 @@
 import pygame
-import time
 from grid import Grid
 from bfs import BFS
 
@@ -16,7 +15,13 @@ def main():
     bfs = BFS(grid)
     bfs.run()
 
-    time.sleep(10)
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+    pygame.quit()
 
 
 if __name__ == '__main__':
