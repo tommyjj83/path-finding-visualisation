@@ -91,6 +91,10 @@ class Grid:
     
     def get_goal(self) -> Position:
         return self.goal
+    
+
+    def is_open(self, position: Position) -> bool:
+        return self.__at(position).box_state == BoxState.OPENED
 
     
     def get_available_neighbors(self, position: Position) -> list:
@@ -103,6 +107,18 @@ class Grid:
             neighbors.append(neighbor_position)
 
         return [neighbor for neighbor in neighbors if self.__at(neighbor).is_available()]
+    
+
+    def get_not_closed_neighbors(self, position: Position) -> list:
+        neighbors = []
+        for move in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            neighbor_position = position + Position(*move)
+            if not self.__position_is_valid(neighbor_position):
+                continue
+
+            neighbors.append(neighbor_position)
+
+        return [neighbor for neighbor in neighbors if self.__at(neighbor).is_regular_not_closed()]
     
 
     def draw_all(self):

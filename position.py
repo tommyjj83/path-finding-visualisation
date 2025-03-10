@@ -14,3 +14,7 @@ class Position():
 
     def __radd__(self, other):
         return Position(self.row + other.row, self.column + other.column)
+
+    
+    def __hash__(self):
+        return hash((self.row, self.column))

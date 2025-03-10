@@ -1,8 +1,10 @@
 import pygame
 from grid import Grid
+from a_star import AStar
 from bfs import BFS
 from dfs import DFS
 from random_search import RandomSearch
+
 
 WINDOW_SIZE = 1000
 
@@ -14,7 +16,7 @@ def main():
     grid.load_grid("dataset/220.txt")
     grid.draw_all()
 
-    algorithm = DFS(grid, slowdown=0)
+    algorithm = AStar(grid, slowdown=0)
     algorithm.run()
 
     running = True
