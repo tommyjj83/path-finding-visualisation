@@ -96,7 +96,7 @@ class Grid:
     def get_available_neighbors(self, position: Position) -> list:
         neighbors = []
         for move in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-            neighbor_position = Position(*tuple(a + b for a, b in zip(position.get_tuple(), move)))
+            neighbor_position = position + Position(*move)
             if not self.__position_is_valid(neighbor_position):
                 continue
 
