@@ -12,15 +12,15 @@ class BFS(Algorithm):
 
 
     def run(self):
-        queue = Queue()
-        queue.put(self.grid.get_start())
+        to_expand = Queue()
+        to_expand.put(self.grid.get_start())
         self.grid.set_distance(self.grid.get_start(), 0)
 
         last_distance = -1
         nodes_expanded = 0
 
-        while not queue.empty():
-            current_position = queue.get()
+        while not to_expand.empty():
+            current_position = to_expand.get()
             current_distance = self.grid.get_distance(current_position)
 
             if current_position == self.grid.get_goal():
@@ -31,7 +31,7 @@ class BFS(Algorithm):
             nodes_expanded += 1
             neighbors = self.grid.get_available_neighbors(current_position)
             for neighbor in neighbors:
-                queue.put(neighbor)
+                to_expand.put(neighbor)
                 self.grid.set_state(neighbor, BoxState.OPENED)
                 self.grid.set_predecessor(neighbor, current_position)
                 self.grid.set_distance(neighbor, current_distance + 1)

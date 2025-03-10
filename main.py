@@ -1,6 +1,7 @@
 import pygame
 from grid import Grid
 from bfs import BFS
+from random_search import RandomSearch
 
 WINDOW_SIZE = 1200
 
@@ -12,8 +13,8 @@ def main():
     grid.load_grid("dataset/220.txt")
     grid.draw_all()
 
-    bfs = BFS(grid)
-    bfs.run()
+    algorithm = RandomSearch(grid, slowdown=0)
+    algorithm.run()
 
     running = True
     while running:
