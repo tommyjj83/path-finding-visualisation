@@ -1,24 +1,39 @@
 import pygame
 from box import Box
 from box_type import BoxType
+from box_state import BoxState
 from position import Position
+
+INFINITY = 10**10
 
 
 class Grid:
-    def __init__(self, window_size: int):
+    def __init__(self, window_size: int, window):
         self.window_size = window_size
+        self.window = window
         self.grid = []
-        self.start = Position(-1, -1)
-        self.goal = Position(-1, -1)
-        self.box_width = -1
+        self.grid_rows = 0
+        self.grid_columns = 0
+        self.start = Position(INFINITY, INFINITY)
+        self.goal = Position(INFINITY, INFINITY)
+        self.box_width = INFINITY
     
 
     def load_grid(self, filepath: str):
         with open(filepath) as file:
             lines = [line.rstrip('\n') for line in file]
         
+        if len(lines) < 3:
+            raise RuntimeError("File must have at least three lines")
+        
         input_grid = lines[:-2]
-        self.box_width = self.window_size / max(len(input_grid), len(input_grid[0]))
+        if not all(len(row) == len(input_grid[0]) for row in input_grid):
+            raise RuntimeError("Grid does not have rows of the same length.")
+
+        self.grid_rows = len(input_grid)
+        self.grid_columns = len(input_grid[0])
+
+        self.box_width = self.window_size / max(self.grid_rows, self.grid_columns)
         for row_id, row in enumerate(input_grid):
             self.grid.append([])
             for column_id, box in enumerate(row):
@@ -32,41 +47,92 @@ class Grid:
         _, column, row = lines[-2].split()
         column = column.rstrip(',')
         self.start = Position(int(row), int(column))
-        self.grid[self.start.row][self.start.column].set_box_type(BoxType.START)
+        self.set_type(self.start, BoxType.START)
 
         _, column, row = lines[-1].split()
         column = column.rstrip(',')
         self.goal = Position(int(row), int(column))
-        self.grid[self.goal.row][self.goal.column].set_box_type(BoxType.GOAL)
+        self.set_type(self.goal, BoxType.GOAL)
 
 
-    def get_start(self):
+    def set_state(self, position: Position, state: BoxState, update = False):
+        self.__at(position).box_state = state
+        self.__at(position).draw(self.window)
+        if update:
+            pygame.display.update()
+
+
+    def set_type(self, position: Position, type: BoxType, update = False):
+        self.__at(position).box_type = type
+        self.__at(position).draw(self.window)
+        if update:
+            pygame.display.update()
+
+
+    def set_predecessor(self, position: Position, predecessor: Position):
+        self.__at(position).predecessor = predecessor
+
+
+    def get_predecessor(self, position: Position):
+        return self.__at(position).predecessor
+
+    
+    def set_distance(self, position: Position, distance: int):
+        self.__at(position).distance = distance
+
+
+    def get_distance(self, position: Position) -> int:
+        return self.__at(position).distance
+    
+
+    def get_start(self) -> Position:
         return self.start
+    
+    
+    def get_goal(self) -> Position:
+        return self.goal
 
     
-    def get_available_neighbors(self, position: Position):
-        neighbors = [position.get_tuple() + offset for offset in [(-1, 0), (1, 0), (0, -1), (0, 1)]]
+    def get_available_neighbors(self, position: Position) -> list:
+        neighbors = []
+        for move in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            neighbor_position = Position(*tuple(a + b for a, b in zip(position.get_tuple(), move)))
+            if not self.__position_is_valid(neighbor_position):
+                continue
 
-        return [Position(neighbor[0], neighbor[1]) for neighbor in neighbors if self.grid[neighbor[0]][neighbor[1]].is_available()]
+            neighbors.append(neighbor_position)
+
+        return [neighbor for neighbor in neighbors if self.__at(neighbor).is_available()]
     
 
-    def draw(self, window):
-        window.fill((255, 255, 255))
+    def draw_all(self):
+        self.window.fill(BoxType.WALL.value)
         for row in self.grid:
             for box in row:
-                box.draw(window)
+                box.draw(self.window)
 
-        self.__draw_grid(window)
+        self.__draw_grid(self.window)
         pygame.display.update()
 
-    
-    def __draw_grid(self, window):
-        grid_width = len(self.grid[0]) * self.box_width
-        grid_height = len(self.grid) * self.box_width
 
-        for i in range(len(self.grid)):
+    def __position_is_valid(self, position: Position) -> bool:
+        return not (position.row < 0 or position.row >= self.grid_rows or position.column < 0 or position.column >= self.grid_columns)
+
+
+    def __at(self, position: Position):
+        if not self.__position_is_valid(position):
+            raise IndexError(f"Position {position.column}, {position.row} not in the grid of size {self.grid_columns}x{self.grid_rows}.")
+        
+        return self.grid[position.row][position.column]
+
+
+    def __draw_grid(self, window):
+        grid_width = self.grid_columns * self.box_width
+        grid_height = self.grid_rows * self.box_width
+
+        for i in range(len(self.grid) + 1):
             pygame.draw.line(window, (128, 128, 128), (0, i * self.box_width), (grid_width, i * self.box_width))
         
-        for i in range(len(self.grid[0])):
+        for i in range(len(self.grid[0]) + 1):
             pygame.draw.line(window, (128, 128, 128), (i * self.box_width, 0), (i * self.box_width, grid_height))
         

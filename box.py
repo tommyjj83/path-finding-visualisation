@@ -3,23 +3,18 @@ from box_type import BoxType
 from box_state import BoxState
 from position import Position
 
+INFINITY = 10**10
+
 
 class Box:
     def __init__(self, row: int, column: int, width: int, box_type: BoxType):
-        self.position = Position(row, column)
         self.width = width
         self.x = column * width
         self.y = row * width
         self.box_type = box_type
         self.box_state = BoxState.NOT_FOUND
-
-
-    def set_box_type(self, new_box_type: BoxType):
-        self.box_type = new_box_type
-
-    
-    def set_box_state(self, new_box_state: BoxState):
-        self.box_state = new_box_state
+        self.predecessor = Position(INFINITY, INFINITY)
+        self.distance = INFINITY
 
 
     def draw(self, window):
@@ -30,4 +25,4 @@ class Box:
 
 
     def is_available(self) -> bool:
-        return self.box_type != BoxType.WALL and self.box_state == NOT_FOUND
+        return self.box_type != BoxType.WALL and self.box_state == BoxState.NOT_FOUND

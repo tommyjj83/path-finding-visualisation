@@ -1,16 +1,21 @@
 import pygame
 import time
 from grid import Grid
+from bfs import BFS
 
 WINDOW_SIZE = 1200
 
 
 def main():
-    grid = Grid(WINDOW_SIZE)
-    grid.load_grid("dataset/42.txt")
-
     window = pygame.display.set_mode((WINDOW_SIZE, WINDOW_SIZE))
-    grid.draw(window)
+
+    grid = Grid(WINDOW_SIZE, window)
+    grid.load_grid("dataset/220.txt")
+    grid.draw_all()
+
+    bfs = BFS(grid)
+    bfs.run()
+
     time.sleep(10)
 
 
