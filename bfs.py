@@ -13,9 +13,6 @@ class BFS():
 
 
     def run(self):
-        if self.grid.get_start() == self.grid.get_goal():
-            return
-        
         queue = Queue()
         queue.put(self.grid.get_start())
         self.grid.set_distance(self.grid.get_start(), 0)
@@ -24,7 +21,6 @@ class BFS():
         nodes_expanded = 0
 
         while not queue.empty():
-            nodes_expanded += 1
             current_position = queue.get()
             current_distance = self.grid.get_distance(current_position)
 
@@ -32,7 +28,8 @@ class BFS():
                 self.__reconstruct_path()
                 print(f"Nodes expanded: {nodes_expanded}\nPath length: {self.grid.get_distance(self.grid.get_goal())}")
                 return
-
+            
+            nodes_expanded += 1
             neighbors = self.grid.get_available_neighbors(current_position)
             for neighbor in neighbors:
                 queue.put(neighbor)
@@ -50,8 +47,11 @@ class BFS():
 
     def __reconstruct_path(self):
         start = self.grid.get_start()
-        current = self.grid.get_predecessor(self.grid.get_goal())
+        goal = self.grid.get_goal()
+        if start == goal:
+            return
 
+        current = self.grid.get_predecessor(goal)
         while current != start:
             self.grid.set_type(current, BoxType.PATH, update=True)
             current = self.grid.get_predecessor(current)
