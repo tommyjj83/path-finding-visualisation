@@ -1,15 +1,14 @@
 import pygame
 import time
+from algorithm import Algorithm
 from queue import Queue
 from grid import Grid
 from box_state import BoxState
-from box_type import BoxType
 
 
-class BFS():
+class BFS(Algorithm):
     def __init__(self, grid: Grid, slowdown = 0.05):
-        self.grid = grid
-        self.slowdown = slowdown
+        super().__init__(grid, slowdown)
 
 
     def run(self):
@@ -25,7 +24,7 @@ class BFS():
             current_distance = self.grid.get_distance(current_position)
 
             if current_position == self.grid.get_goal():
-                self.__reconstruct_path()
+                self._reconstruct_path()
                 print(f"Nodes expanded: {nodes_expanded}\nPath length: {self.grid.get_distance(self.grid.get_goal())}")
                 return
             
@@ -43,15 +42,3 @@ class BFS():
                 time.sleep(self.slowdown)
                 last_distance = current_distance
                 pygame.display.update()
-
-
-    def __reconstruct_path(self):
-        start = self.grid.get_start()
-        goal = self.grid.get_goal()
-        if start == goal:
-            return
-
-        current = self.grid.get_predecessor(goal)
-        while current != start:
-            self.grid.set_type(current, BoxType.PATH, update=True)
-            current = self.grid.get_predecessor(current)
