@@ -1,7 +1,6 @@
 import pygame
 import time
 from algorithm import Algorithm
-from queue import Queue
 from grid import Grid
 from box_state import BoxState
 from random import randint
@@ -46,3 +45,4 @@ class RandomSearch(Algorithm):
                 time.sleep(self.slowdown)
                 last_distance = current_distance
                 pygame.display.update()
+                
