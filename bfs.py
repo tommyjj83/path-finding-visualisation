@@ -21,13 +21,16 @@ class BFS():
         self.grid.set_distance(self.grid.get_start(), 0)
 
         last_distance = -1
+        nodes_expanded = 0
 
         while not queue.empty():
+            nodes_expanded += 1
             current_position = queue.get()
             current_distance = self.grid.get_distance(current_position)
 
             if current_position == self.grid.get_goal():
                 self.__reconstruct_path()
+                print(f"Nodes expanded: {nodes_expanded}\nPath length: {self.grid.get_distance(self.grid.get_goal())}")
                 return
 
             neighbors = self.grid.get_available_neighbors(current_position)
