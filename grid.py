@@ -121,6 +121,18 @@ class Grid:
         return [neighbor for neighbor in neighbors if self.__at(neighbor).is_regular_not_closed()]
     
 
+    def get_not_found_neighbors(self, position: Position) -> list:
+        neighbors = []
+        for move in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            neighbor_position = position + Position(*move)
+            if not self.__position_is_valid(neighbor_position):
+                continue
+
+            neighbors.append(neighbor_position)
+
+        return [neighbor for neighbor in neighbors if self.__at(neighbor).not_found()]
+    
+
     def draw_all(self):
         self.window.fill(BoxType.WALL.value)
         for row in self.grid:

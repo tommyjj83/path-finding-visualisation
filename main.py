@@ -3,6 +3,7 @@ from grid import Grid
 from a_star import AStar
 from bfs import BFS
 from dfs import DFS
+from greedy_algorithm import GreedyAlgorithm
 from random_search import RandomSearch
 
 
@@ -16,7 +17,7 @@ def main():
     grid.load_grid("dataset/220.txt")
     grid.draw_all()
 
-    algorithm = AStar(grid, slowdown=0)
+    algorithm = GreedyAlgorithm(grid, slowdown=0.05)
     algorithm.run()
 
     running = True

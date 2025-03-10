@@ -30,3 +30,6 @@ class Box:
 
     def is_regular_not_closed(self) -> bool:
         return self.box_type != BoxType.WALL and self.box_state != BoxState.CLOSED
+    
+    def not_found(self) -> bool:
+        return self.box_type != BoxType.WALL and self.box_state == BoxState.NOT_FOUND
