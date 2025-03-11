@@ -48,6 +48,9 @@ class GreedyAlgorithm(Algorithm):
                 last_distance = current_distance
                 pygame.display.update()
 
+        pygame.display.update()
+        print(f"Nodes expanded: {nodes_expanded}\nPath not found")
+
 
     def __h(self, position: Position):
         goal = self.grid.get_goal()

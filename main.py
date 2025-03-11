@@ -65,6 +65,8 @@ def main():
 
         algorithm = select_algorithm(args.algorithm, grid, args.slowdown)
         algorithm.run()
+
+        wait()
     
     except ValueError as exception:
         print(f"Error: {str(exception)}")
@@ -77,8 +79,6 @@ def main():
 
     except IndexError as exception:
         print(f"Error: {str(exception)}")
-
-    wait()
 
 
 if __name__ == '__main__':

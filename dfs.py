@@ -42,4 +42,7 @@ class DFS(Algorithm):
                 time.sleep(self.slowdown)
                 last_distance = current_distance
                 pygame.display.update()
+
+        pygame.display.update()
+        print(f"Nodes expanded: {nodes_expanded}\nPath not found")
                 
