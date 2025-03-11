@@ -1,11 +1,10 @@
 import pygame
-import math
 import time
 from algorithm import Algorithm
 from priority_queue import PriorityQueue
 from grid import Grid
 from box_state import BoxState
-from position import Position
+from heuristic import *
 
 
 class AStar(Algorithm):
@@ -15,7 +14,7 @@ class AStar(Algorithm):
 
     def run(self):
         to_expand = PriorityQueue()
-        h = self.__h(0, self.grid.get_start())
+        h = manhattan(self.grid.get_start(), self.grid.get_goal()) + 0
         to_expand.put(self.grid.get_start(), h)
         self.grid.set_distance(self.grid.get_start(), 0)
 
@@ -41,7 +40,7 @@ class AStar(Algorithm):
                 self.grid.set_predecessor(neighbor, current_position)
                 self.grid.set_distance(neighbor, neighbor_distance)
 
-                h = self.__h(neighbor_distance, neighbor)
+                h = manhattan(neighbor, self.grid.get_goal()) + neighbor_distance
                 if not self.grid.is_open(neighbor):
                     to_expand.put(neighbor, h)
                     self.grid.set_state(neighbor, BoxState.OPENED)
@@ -57,12 +56,3 @@ class AStar(Algorithm):
 
         pygame.display.update()
         print(f"Nodes expanded: {nodes_expanded}\nPath not found")
-        
-
-    def __h(self, distance: int, position: Position):
-        goal = self.grid.get_goal()
-
-        row2 = math.pow(position.row - goal.row, 2)
-        column2 = math.pow(position.column - goal.column, 2)
-
-        return math.sqrt(row2 + column2) + distance
