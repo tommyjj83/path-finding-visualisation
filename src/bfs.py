@@ -1,29 +1,26 @@
 import pygame
 import time
-from algorithm import Algorithm
-from grid import Grid
-from box_state import BoxState
-from random import randint
+from src.algorithm import Algorithm
+from queue import Queue
+from src.grid import Grid
+from src.box_state import BoxState
 
 
-class RandomSearch(Algorithm):
+class BFS(Algorithm):
     def __init__(self, grid: Grid, slowdown = 0.05):
         super().__init__(grid, slowdown)
 
 
     def run(self):
-        to_expand = list()
-        to_expand.append(self.grid.get_start())
+        to_expand = Queue()
+        to_expand.put(self.grid.get_start())
         self.grid.set_distance(self.grid.get_start(), 0)
 
         last_distance = -1
         nodes_expanded = 0
 
-        while len(to_expand) != 0:
-            random_index = randint(0, len(to_expand) - 1)
-            current_position = to_expand[random_index]
-            to_expand.pop(random_index)
-
+        while not to_expand.empty():
+            current_position = to_expand.get()
             current_distance = self.grid.get_distance(current_position)
 
             if current_position == self.grid.get_goal():
@@ -34,7 +31,7 @@ class RandomSearch(Algorithm):
             nodes_expanded += 1
             neighbors = self.grid.get_available_neighbors(current_position)
             for neighbor in neighbors:
-                to_expand.append(neighbor)
+                to_expand.put(neighbor)
                 self.grid.set_state(neighbor, BoxState.OPENED)
                 self.grid.set_predecessor(neighbor, current_position)
                 self.grid.set_distance(neighbor, current_distance + 1)
@@ -45,7 +42,6 @@ class RandomSearch(Algorithm):
                 time.sleep(self.slowdown)
                 last_distance = current_distance
                 pygame.display.update()
-                
+
         pygame.display.update()
         print(f"Nodes expanded: {nodes_expanded}\nPath not found")
-        

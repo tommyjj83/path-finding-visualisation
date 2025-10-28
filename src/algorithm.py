@@ -1,16 +1,16 @@
 from abc import abstractmethod
-from box_type import BoxType
-from grid import Grid
+from src.box_type import BoxType
+from src.grid import Grid
 
 
-class Algorithm():
+class Algorithm:
     def __init__(self, grid: Grid, slowdown = 0.05):
         self.grid = grid
         self.slowdown = slowdown
 
 
     @abstractmethod
-    def run():
+    def run(self):
         raise NotImplementedError("Must override print_results()")
     
 

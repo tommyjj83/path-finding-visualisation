@@ -1,13 +1,13 @@
 import pygame
-from box_type import BoxType
-from box_state import BoxState
-from position import Position
+from src.box_type import BoxType
+from src.box_state import BoxState
+from src.position import Position
 
 INFINITY = 10**10
 
 
 class Box:
-    def __init__(self, row: int, column: int, width: int, box_type: BoxType):
+    def __init__(self, row: int, column: int, width: float, box_type: BoxType):
         self.width = width
         self.x = column * width
         self.y = row * width

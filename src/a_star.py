@@ -1,10 +1,10 @@
 import pygame
 import time
-from algorithm import Algorithm
-from priority_queue import PriorityQueue
-from grid import Grid
-from box_state import BoxState
-from heuristic import *
+from src.algorithm import Algorithm
+from src.priority_queue import PriorityQueue
+from src.grid import Grid
+from src.box_state import BoxState
+from src.heuristic import *
 
 
 class AStar(Algorithm):

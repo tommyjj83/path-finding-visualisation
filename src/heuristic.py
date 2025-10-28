@@ -1,5 +1,5 @@
 import math
-from position import Position
+from src.position import Position
 
 
 def euclidean(position: Position, goal: Position):

@@ -2,13 +2,13 @@ import os
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"
 import argparse
 import pygame
-from grid import Grid
-from algorithm import Algorithm
-from a_star import AStar
-from bfs import BFS
-from dfs import DFS
-from greedy_algorithm import GreedyAlgorithm
-from random_search import RandomSearch
+from src.grid import Grid
+from src.algorithm import Algorithm
+from src.a_star import AStar
+from src.bfs import BFS
+from src.dfs import DFS
+from src.greedy_algorithm import GreedyAlgorithm
+from src.random_search import RandomSearch
 
 WINDOW_SIZE = 1000
 
@@ -24,13 +24,13 @@ def wait():
 
 
 def argument_parser():
-	parser = argparse.ArgumentParser(description="Path finding algorithms visualizer")
+    parser = argparse.ArgumentParser(description="Path finding algorithms visualizer")
 
-	parser.add_argument("-a", "--algorithm", type=str, required=True, help="Path finding algorithm to visualize.")
-	parser.add_argument("-if", "--input-file", type=str, required=True, default=None, help="File containing the input maze.")
-	parser.add_argument("-s", "--slowdown", type=int, default=0, help="Slowdown to use in milliseconds.")
+    parser.add_argument("-a", "--algorithm", type=str, required=True, help="Path finding algorithm to visualize.")
+    parser.add_argument("-if", "--input-file", type=str, required=True, default=None, help="File containing the input maze.")
+    parser.add_argument("-s", "--slowdown", type=int, default=0, help="Slowdown to use in milliseconds.")
 
-	return parser.parse_args()
+    return parser.parse_args()
 
 
 def select_algorithm(algorithm: str, grid: Grid, slowdown: int) -> Algorithm:
